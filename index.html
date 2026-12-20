@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Vienna · Simon &amp; Ellen</title>
+    <meta
+      name="description"
+      content="Simon and Ellen, counting down until they meet again in Vienna."
+    />
+    <meta name="theme-color" content="#0B0C0E" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Vienna" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon-512.png" sizes="512x512" />
+    <link rel="icon" href="./favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="./icon-192.png" sizes="192x192" type="image/png" />
+    <link rel="preload" href="./fonts/CormorantGaramond-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/JetBrainsMono-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+
+    <main class="plate" id="plate">
+      <header class="plate-head">
+        <p class="kicker">
+          <span>Plate 01</span>
+          <span class="kicker-rule" aria-hidden="true"></span>
+          <span>2.4 Å</span>
+        </p>
+        <h1>Simon <em>&amp;</em> Ellen</h1>
+        <p class="places">Vienna <span aria-hidden="true">·</span> New York</p>
+      </header>
+
+      <figure class="study">
+        <canvas id="artwork" width="720" height="720" aria-hidden="true"></canvas>
+        <figcaption class="sr-only">
+          A cryo-electron microscopy study. Two nodes, New York and Vienna, draw closer as the reunion approaches.
+        </figcaption>
+      </figure>
+
+      <section class="count" aria-labelledby="count-label">
+        <p class="sr-only" id="count-label">Time remaining</p>
+        <div class="units" id="units">
+          <div class="unit">
+            <span class="num" id="days">00</span>
+            <span class="lbl">Days</span>
+          </div>
+          <div class="unit">
+            <span class="num" id="hours">00</span>
+            <span class="lbl">Hours</span>
+          </div>
+          <div class="unit">
+            <span class="num" id="minutes">00</span>
+            <span class="lbl">Min</span>
+          </div>
+          <div class="unit">
+            <span class="num" id="seconds">00</span>
+            <span class="lbl">Sec</span>
+          </div>
+        </div>
+        <p class="together" id="together" hidden>In Vienna · Together</p>
+        <p class="sr-only" id="live-summary"></p>
+      </section>
+
+      <section class="clocks" aria-label="Local time">
+        <div class="clock">
+          <span class="clock-city">Vienna</span>
+          <span class="clock-time" id="vienna-time">--:--</span>
+          <span class="clock-zone" id="vienna-zone">CET</span>
+        </div>
+        <div class="clock-rule" aria-hidden="true"></div>
+        <div class="clock">
+          <span class="clock-city">New York</span>
+          <span class="clock-time" id="newyork-time">--:--</span>
+          <span class="clock-zone" id="newyork-zone">EST</span>
+        </div>
+      </section>
+
+      <p class="arrival" id="arrival">02 JAN 2027 · 11:50 CET · OS 312 → VIE</p>
+
+      <p class="a2hs" id="a2hs" hidden>
+        <span>Add to Home Screen: Share, then Add to Home Screen.</span>
+        <button type="button" class="text-btn" id="a2hs-dismiss">Dismiss</button>
+      </p>
+
+      <footer class="plate-foot">
+        <button type="button" class="text-btn" id="theme-toggle" aria-pressed="false">Folio</button>
+        <button type="button" class="text-btn" id="widget-open">iPhone Widget</button>
+        <button type="button" class="text-btn quiet" id="edit-open">Edit</button>
+      </footer>
+    </main>
+
+    <dialog class="sheet" id="widget-sheet" aria-labelledby="widget-title">
+      <div class="sheet-card">
+        <header class="sheet-head">
+          <h2 id="widget-title">iPhone Widget</h2>
+          <button type="button" class="text-btn" id="widget-close">Close</button>
+        </header>
+
+        <div class="widget-preview" aria-hidden="true">
+          <div class="ios-widget">
+            <div class="ios-widget-art"></div>
+            <p class="ios-widget-kicker">Vienna</p>
+            <p class="ios-widget-count" id="preview-count">13d 08h</p>
+            <p class="ios-widget-cap">OS 312 · 02 JAN</p>
+          </div>
+        </div>
+
+        <div class="sheet-actions">
+          <button type="button" class="solid-btn" id="copy-script">Copy Widget Script</button>
+          <button type="button" class="ghost-btn" id="download-script">Download .js</button>
+        </div>
+        <p class="copy-status" id="copy-status" role="status"></p>
+
+        <ol class="steps">
+          <li>Install free <em>Scriptable</em> from the App Store.</li>
+          <li>Tap <span class="mono">+</span>, paste the script, and name it <span class="mono">Vienna</span>.</li>
+          <li>Long-press the Home Screen or Lock Screen, add a Scriptable widget, and pick <span class="mono">Vienna</span>.</li>
+        </ol>
+      </div>
+    </dialog>
+
+    <dialog class="sheet" id="edit-sheet" aria-labelledby="edit-title">
+      <form class="sheet-card" id="edit-form">
+        <header class="sheet-head">
+          <h2 id="edit-title">Next reunion</h2>
+          <button type="button" class="text-btn" id="edit-close">Close</button>
+        </header>
+        <label class="field">
+          <span>City</span>
+          <input id="edit-city" name="city" type="text" maxlength="32" autocomplete="off" spellcheck="false" />
+        </label>
+        <label class="field">
+          <span>Date and time</span>
+          <input id="edit-when" name="when" type="datetime-local" required />
+        </label>
+        <label class="field">
+          <span>Time zone</span>
+          <select id="edit-zone" name="zone">
+            <option value="Europe/Vienna">Vienna</option>
+            <option value="America/New_York">New York</option>
+          </select>
+        </label>
+        <p class="field-note">Saved on this phone. The address bar can carry the same date and city.</p>
+        <div class="sheet-actions">
+          <button type="submit" class="solid-btn">Save</button>
+          <button type="button" class="ghost-btn" id="edit-reset">Restore Vienna</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="./artwork.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
